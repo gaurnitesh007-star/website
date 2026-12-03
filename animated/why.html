@@ -1,0 +1,538 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Why Us | HomeFix AI</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #030817;
+    color: #f4f7ff;
+}
+
+/* NAVBAR */
+nav {
+    height: 78px;
+    padding: 0 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #18345c;
+    background: rgba(3, 8, 23, 0.95);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(12px);
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.logo span {
+    background: linear-gradient(90deg, #20c9ff, #ed4dff);
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 35px;
+}
+
+nav ul a {
+    color: #d7e7ff;
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+nav ul a:hover,
+nav ul a.active {
+    color: #20c9ff;
+}
+
+.btn {
+    padding: 13px 24px;
+    border: none;
+    border-radius: 30px;
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    background: linear-gradient(100deg, #ed4dff, #20c9ff);
+    display: inline-block;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 0 25px #7b43ff70;
+}
+
+/* HERO */
+.hero {
+    padding: 65px 5% 40px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 35px;
+}
+
+.tag {
+    display: inline-block;
+    padding: 9px 17px;
+    background: #08264b;
+    border-radius: 30px;
+    color: #20c9ff;
+    font-size: 14px;
+    margin-bottom: 18px;
+}
+
+.hero h1 {
+    font-size: clamp(36px, 5vw, 58px);
+    line-height: 1.2;
+    font-weight: 800;
+    margin-bottom: 20px;
+}
+
+.gradient-text {
+    background: linear-gradient(90deg, #20c9ff, #9b5cff, #ed4dff);
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.hero p {
+    color: #b8d4f5;
+    font-size: 15px;
+    line-height: 1.9;
+    max-width: 490px;
+}
+
+.hero-image {
+    height: 330px;
+    border-radius: 25px;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid #5045c9;
+    box-shadow: 0 0 35px #314fff25;
+}
+
+.hero-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: 0.5s;
+}
+
+.hero-image:hover img {
+    transform: scale(1.06);
+}
+
+.hero-image::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(0deg, #03081765, transparent 60%);
+    pointer-events: none;
+}
+
+/* WHY US CARDS */
+.features {
+    padding: 20px 5% 60px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.card {
+    padding: 25px 26px;
+    min-height: 310px;
+    border: 1px solid #174c9c;
+    border-radius: 15px;
+    background: linear-gradient(145deg, #06152f, #030b1d);
+    transition: transform 0.35s ease,
+                border-color 0.35s ease,
+                box-shadow 0.35s ease;
+    animation: appear 0.8s ease both;
+}
+
+.card:nth-child(2),
+.card:nth-child(5) {
+    animation-delay: 0.1s;
+}
+
+.card:nth-child(3),
+.card:nth-child(6) {
+    animation-delay: 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-9px);
+    border-color: #ed4dff;
+    box-shadow: 0 12px 35px #693bff25;
+}
+
+.icon {
+    height: 75px;
+    width: 75px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 35px;
+    margin-bottom: 18px;
+    background: linear-gradient(135deg, #174cc5, #4832a9);
+    box-shadow: 0 0 22px #345dff20;
+}
+
+.card:nth-child(2) .icon,
+.card:nth-child(5) .icon {
+    background: linear-gradient(135deg, #5540d9, #30218d);
+}
+
+.card:nth-child(3) .icon,
+.card:nth-child(6) .icon {
+    background: linear-gradient(135deg, #bd26c9, #69228f);
+}
+
+.number {
+    font-size: 35px;
+    line-height: 1.3;
+    font-weight: 800;
+    background: linear-gradient(90deg, #20c9ff, #ed4dff);
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.card h2 {
+    font-size: 19px;
+    margin: 5px 0 14px;
+    font-weight: 600;
+}
+
+.line {
+    height: 3px;
+    width: 60px;
+    border-radius: 5px;
+    background: linear-gradient(90deg, #20c9ff, #ed4dff);
+    margin-bottom: 19px;
+    transition: width 0.3s;
+}
+
+.card:hover .line {
+    width: 100px;
+}
+
+.card p {
+    font-size: 14px;
+    color: #bdd7f5;
+    line-height: 1.85;
+}
+
+/* CTA */
+.cta {
+    padding: 40px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+    background: linear-gradient(110deg, #082d70, #071333, #29104e);
+    border-top: 1px solid #173d7d;
+    border-bottom: 1px solid #173d7d;
+}
+
+.cta small {
+    color: #20c9ff;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.cta h2 {
+    font-size: 30px;
+    margin: 5px 0;
+}
+
+.cta p {
+    color: #c0d7f5;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* FOOTER */
+footer {
+    padding: 25px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+footer p {
+    font-size: 12px;
+    color: #a9c5e9;
+}
+
+/* ANIMATION */
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+    nav ul {
+        gap: 15px;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-image {
+        height: 300px;
+    }
+
+    .cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    nav {
+        padding: 15px 4%;
+        height: auto;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .logo {
+        font-size: 21px;
+    }
+
+    nav ul {
+        order: 3;
+        width: 100%;
+        justify-content: space-between;
+        gap: 8px;
+    }
+
+    nav ul a {
+        font-size: 12px;
+    }
+
+    nav .btn {
+        padding: 10px 14px;
+        font-size: 12px;
+    }
+
+    .hero {
+        padding: 40px 5% 25px;
+    }
+
+    .hero h1 {
+        font-size: 38px;
+    }
+
+    .hero-image {
+        height: 230px;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .card {
+        min-height: auto;
+        padding: 24px;
+    }
+
+    .cta {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .cta h2 {
+        font-size: 26px;
+    }
+
+    footer {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav>
+    <div class="logo">⌂ HomeFix <span>AI</span></div>
+
+    <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html#services">Services</a></li>
+        <li><a href="why-us.html" class="active">Why Us</a></li>
+        <li><a href="index.html#about">About</a></li>
+    </ul>
+
+    <a href="index.html#services" class="btn">Get Started ↗</a>
+</nav>
+
+<!-- HERO SECTION -->
+<section class="hero">
+    <div>
+        <span class="tag">Why Choose HomeFix AI</span>
+
+        <h1>
+            Your Home, Our<br>
+            <span class="gradient-text">Priority</span>
+        </h1>
+
+        <p>
+            At HomeFix AI, we are committed to making your life
+            easier by providing reliable, high-quality and affordable
+            home services. Here's why homeowners trust us.
+        </p>
+    </div>
+
+    <div class="hero-image">
+        <img
+            src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=85"
+            alt="Beautiful modern home">
+    </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section class="features">
+    <div class="cards">
+
+        <div class="card">
+            <div class="icon">🛡️</div>
+            <div class="number">01</div>
+            <h2>Trusted Professionals</h2>
+            <div class="line"></div>
+            <p>
+                We connect you with skilled and verified professionals
+                who provide reliable home services with care and expertise.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="icon">⚡</div>
+            <div class="number">02</div>
+            <h2>Fast & Easy Booking</h2>
+            <div class="line"></div>
+            <p>
+                Book your required home service in just a few clicks.
+                Our simple booking process saves your valuable time and effort.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="icon">💰</div>
+            <div class="number">03</div>
+            <h2>Affordable Pricing</h2>
+            <div class="line"></div>
+            <p>
+                Get quality home services at reasonable prices with
+                transparent charges and no unnecessary surprises.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🏅</div>
+            <div class="number">04</div>
+            <h2>Quality Guaranteed</h2>
+            <div class="line"></div>
+            <p>
+                We focus on delivering high-quality work and ensuring
+                every service meets your expectations.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="icon">▦</div>
+            <div class="number">05</div>
+            <h2>All Services in One Place</h2>
+            <div class="line"></div>
+            <p>
+                From plumbing and electrical repairs to cleaning,
+                painting, and home maintenance, find everything you need
+                in one place.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🎧</div>
+            <div class="number">06</div>
+            <h2>Customer Satisfaction</h2>
+            <div class="line"></div>
+            <p>
+                Your satisfaction is our priority. We aim to provide
+                a smooth, convenient, and stress-free service experience
+                every time.
+            </p>
+        </div>
+
+    </div>
+</section>
+<section class="cta">
+    <div>
+        <small>READY TO EXPERIENCE</small>
+        <h2>Better Home <span class="gradient-text">Services?</span></h2>
+        <p>
+            Choose HomeFix AI and get your home services done<br>
+            quickly, easily and professionally.
+        </p>
+    </div>
+
+    <a href="index.html#services" class="btn">Get Started ↗</a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div class="logo">⌂ HomeFix <span>AI</span></div>
+    <p>© 2026 HomeFix AI. Designed for smarter living.</p>
+</footer>
+
+</body>
+</html>
+```

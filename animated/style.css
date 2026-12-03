@@ -1,0 +1,35 @@
+*{
+    margin: 0%;
+    padding: 0%;
+}
+html,body{
+    height: 100%;
+    width: 100%;
+ 
+}
+#main{
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+}
+button{
+    height: 45px;
+    width: 120px;
+    background-color: rgb(168, 30, 242);
+    border: none;
+    margin: 40px;
+    border-radius: 8px;
+    font-style: oblique;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    color: aliceblue;
+}
+#doc{
+    display: flex;
+}
+img{
+    height: 200px;
+    width: 200px;
+}
+
